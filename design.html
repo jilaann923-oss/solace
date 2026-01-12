@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design | Solace - Æstetisk hjemmetræningsudstyr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Additional styles specific to design page */
+        .principle-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .principle-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .material-card {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(138, 123, 102, 0.15);
+        }
+        
+        .material-icon {
+            transition: all 0.4s ease;
+        }
+        
+        .material-card:hover .material-icon {
+            transform: scale(1.1);
+        }
+        
+        .material-card:hover .material-icon i {
+            color: var(--color-accent-dark);
+        }
+        
+        .color-swatch-large {
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .color-swatch-large:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .color-swatch-large.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-accent);
+        }
+        
+        .color-swatch-large.active::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--color-white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .process-step {
+            transition: all 0.4s ease;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(138, 123, 102, 0.12);
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--color-white);
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background-color: var(--color-accent-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Smooth loading for images */
+        .principle-image img,
+        .color-swatch-large,
+        .material-icon i {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Color palette info enhancement */
+        .color-item {
+            transition: transform 0.3s ease;
+        }
+        
+        .color-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Design process animation */
+        .process-step .step-number {
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover .step-number {
+            transform: scale(1.1);
+            background-color: var(--color-accent-dark);
+        }
+        
+        /* Material icon animation */
+        .material-icon i {
+            font-size: 2.8rem;
+        }
+        
+        /* Subtle animation for design hero */
+        .design-hero {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">SOLA<span>CE</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Hjem</a></li>
+                    <li><a href="produkter.html">Shop</a></li>
+                    <li><a href="design.html" class="active">Design</a></li>
+                    <li><a href="inspiration.html">Inspiration</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html">Hjem</a></li>
+                <li><a href="produkter.html">Shop</a></li>
+                <li><a href="design.html" class="active">Design</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- DESIGN HERO -->
+    <section class="design-hero">
+        <div class="container design-hero-content">
+            <h1>Designfilosofi</h1>
+            <p>Vi tror på, at træningsudstyr kan være både funktionelt og smukt. Et æstetisk tillæg til dit hjem.</p>
+        </div>
+    </section>
+
+    <!-- DESIGN PRINCIPLES -->
+    <section class="design-principles">
+        <div class="container">
+            <div class="principle-card">
+                <div class="principle-content">
+                    <h2>Form følger funktion</h2>
+                    <p>Hvert Solace-produkt er designet med en dyb forståelse for, hvordan det bruges. Vi starter altid med funktionaliteten og lader den guide designet - ikke omvendt.</p>
+                    <p>Vores kettlebells har eksempelvis en ergonomisk håndtag-form, der passer perfekt til håndens naturlige kurve, mens den samtidig har en minimalistisk æstetik.</p>
+                </div>
+                <div class="principle-image">
+                    <img src="images/design/form-follows-function.jpg" alt="Design der kombinerer funktion og skønhed" loading="lazy">
+                </div>
+            </div>
+            
+            <div class="principle-card reverse">
+                <div class="principle-content">
+                    <h2>Naturlige materialer</h2>
+                    <p>Vi vælger bevidst materialer, der ikke kun er holdbare og funktionelle, men også smukke og bæredygtige. <strong>Mørkt egetræ, en sten-inspireret finish og naturkautchuk</strong> står i centrum.</p>
+                    <p>Hvert materiale har sin egen historie og karakter. Vi lader materialerne tale for sig selv med minimal behandling, så deres naturlige skønhed kan skinne igennem – fra de varme åreringe i træet til de unikke åremønstre i overfladen.</p>
+                </div>
+                <div class="principle-image">
+                    <img src="images/design/natural-materials.jpg" alt="Naturlige materialer i design" loading="lazy">
+                </div>
+            </div>
+            
+            <div class="principle-card">
+                <div class="principle-content">
+                    <h2>Minimalistisk æstetik</h2>
+                    <p>Mindre er mere. Vi fjerner det unødvendige og fokuserer på det essentielle. Renhed i linjer, enkelhed i former og bevidsthed i hver detalje.</p>
+                    <p>Dette designprincip sikrer, at vores produkter ikke tager fokus, men i stedet integrerer sig harmonisk i din hverdag og dit hjem.</p>
+                </div>
+                <div class="principle-image">
+                    <img src="images/design/minimalist-design.jpg" alt="Minimalistisk design i hjemmet" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERIALS - OPDATERET -->
+    <section class="materials-section">
+        <div class="container">
+            <h2>Materialer</h2>
+            <p class="section-subtitle">Bæredygtige og æstetiske valg i centrum</p>
+            
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Sten-inspireret finish</h3>
+                    <p>En luksuriøs, poleret overflade der efterligner naturstens elegance og styrke. Hver finish har unikke åremønstre.</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>FSC-certificeret egetræ</h3>
+                    <p>Håndplukket egetræ fra bæredygtigt skovbrug. Hvert stykke træ har sin unikke åremønster og karakter.</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Naturkautchuk</h3>
+                    <p>100% naturligt gummi fra gummitræer. Skridsikkert, fleksibelt og miljøvenligt til vores yogamåtter.</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3>Økologisk bomuld</h3>
+                    <p>Blødt og åndende tekstil til vores mindre produkter, opbevaringsposer og komfort-elementer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESIGN PROCESS -->
+    <section class="design-process">
+        <div class="container">
+            <h2>Designprocessen</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Idé & Koncept</h3>
+                    <p>Hver produktidé starter med et behov. Vi identificerer en mangel på markedet og brainstormer løsninger.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Skitser & Modeller</h3>
+                    <p>Håndtegnede skitser følges af 3D-modeller. Vi tester proportioner og ergonomi digitalt.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Prototyper</h3>
+                    <p>Fysiske prototyper skabes i vores værksted. Vi tester funktionalitet, holdbarhed og æstetik.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Produktion</h3>
+                    <p>Efter endelige justeringer går vi i produktion med omhu og opmærksomhed på detaljer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">SOLACE</div>
+                    <p>Æstetisk hjemmetræningsudstyr. Designet til at passe ind i dit hjem.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Produkter</h4>
+                    <ul>
+                        <li><a href="produkter.html#kettlebells">Kettlebells</a></li>
+                        <li><a href="produkter.html#hand-weights">Håndvægte</a></li>
+                        <li><a href="produkter.html#yoga-mat">Yogamåtte</a></li>
+                        <li><a href="produkter.html#training-bench">Træningsbænk</a></li>
+                        <li><a href="produkter.html#bracelet-weights">Bracelet Weights</a></li>
+                        <li><a href="produkter.html#resistance-bands">Træningselastikker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="design.html">Design</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="#">Levering & returnering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Designervej 42, 8000 Aarhus</p>
+                    <p><i class="fas fa-envelope"></i> info@solace.dk</p>
+                    <p><i class="fas fa-phone"></i> +45 12 34 56 78</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Solace. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Din indkøbskurv</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">0 kr</span>
+        </div>
+        <div class="cart-shipping">
+            <p><i class="fas fa-check-circle"></i> Gratis fragt</p>
+            <p><i class="fas fa-undo-alt"></i> 30 dages returret</p>
+        </div>
+        <button class="btn btn-full" id="checkoutBtn">Gå til betaling</button>
+        <button class="btn btn-secondary btn-full" id="continueShoppingBtn">Fortsæt shopping</button>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+    // ====== DESIGN PAGE ENHANCEMENTS - FIXED ======
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Design page enhancements loaded');
+        
+        // Initialize all standard functionality from script.js
+        initSizeSelection();
+        initAddToCart();
+        initCart();
+        initMobileMenu();
+        updateCartCount();
+        
+        // ====== 1. FIX FOR IMAGES DISAPPEARING ======
+        const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+        
+        // Fix for images that might have failed to load
+        lazyImages.forEach(img => {
+            // If image has already loaded, make sure it's visible
+            if (img.complete && img.naturalHeight !== 0) {
+                img.style.opacity = '1';
+            } else {
+                // Listen for load event
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                
+                // Listen for error event (if image fails to load)
+                img.addEventListener('error', function() {
+                    console.warn('Image failed to load:', this.src);
+                    // You could set a fallback image here
+                    // this.src = 'images/fallback.jpg';
+                });
+            }
+        });
+        
+        // ====== 2. FIX FOR PAGE NAVIGATION (when returning to page) ======
+        // Check if page was loaded from cache (back/forward navigation)
+        if (performance.navigation.type === 2 || 
+            performance.getEntriesByType("navigation")[0]?.type === 'back_forward') {
+            console.log('Page loaded from cache - reinitializing images');
+            
+            // Force images to reload and become visible
+            setTimeout(() => {
+                lazyImages.forEach(img => {
+                    img.style.opacity = '1';
+                    
+                    // If image is broken, try to reload it
+                    if (!img.complete || img.naturalHeight === 0) {
+                        const originalSrc = img.src;
+                        img.src = '';
+                        img.src = originalSrc;
+                    }
+                });
+                
+                // Reinitialize Intersection Observer for principle cards
+                initPrincipleCardObserver();
+            }, 100);
+        }
+        
+        // ====== 3. IMPROVED PRINCIPLE CARD ANIMATION ======
+        function initPrincipleCardObserver() {
+            const principleCards = document.querySelectorAll('.principle-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Make sure any images inside are visible
+                        const images = entry.target.querySelectorAll('img');
+                        images.forEach(img => {
+                            img.style.opacity = '1';
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            principleCards.forEach(card => {
+                // Reset visibility
+                card.classList.remove('visible');
+                observer.observe(card);
+            });
+        }
+        
+        // Initialize observer
+        initPrincipleCardObserver();
+        
+        // ====== 4. FIX FOR MATERIAL CARDS ======
+        const materialCards = document.querySelectorAll('.material-card');
+        
+        materialCards.forEach((card, index) => {
+            card.setAttribute('data-animated', 'true');
+            card.style.transitionDelay = `${index * 0.05}s`;
+            
+            // Make sure icons are visible
+            const icon = card.querySelector('.material-icon i');
+            if (icon) {
+                icon.style.opacity = '1';
+            }
+        });
+        
+        // ====== 5. SCROLL TO TOP BUTTON ======
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        if (scrollToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // ====== 6. PAGE VISIBILITY API FIX ======
+        // Fix for when page becomes visible again (returning from another tab)
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                // Page is visible again
+                console.log('Page became visible - checking images');
+                setTimeout(() => {
+                    lazyImages.forEach(img => {
+                        if (img.complete && img.naturalHeight !== 0) {
+                            img.style.opacity = '1';
+                        }
+                    });
+                }, 50);
+            }
+        });
+        
+        console.log('Design page enhancements fixed and initialized');
+    });
+</script>
+            // 4. Material cards hover enhancement
+            const materialCards = document.querySelectorAll('.material-card');
+            
+            materialCards.forEach(card => {
+                // Add data attribute for animation
+                card.setAttribute('data-animated', 'true');
+                
+                // Add a subtle delay for staggered animation
+                const index = Array.from(materialCards).indexOf(card);
+                card.style.transitionDelay = `${index * 0.05}s`;
+            });
+            
+            // 5. Design process steps hover effect
+            const processSteps = document.querySelectorAll('.process-step');
+            
+            processSteps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+            
+            // 6. Lazy loading for images with fade-in effect
+            const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+            
+            lazyImages.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                
+                // Set initial opacity
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.5s ease';
+            });
+            
+            // 7. Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Only process internal anchor links
+                    if (href.startsWith('#') && href !== '#') {
+                        e.preventDefault();
+                        const targetElement = document.querySelector(href);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            console.log('Design page enhancements initialized successfully');
+        });
+        
+        // Additional utility function for design page
+        function copyColorToClipboard(colorHex) {
+            navigator.clipboard.writeText(colorHex).then(() => {
+                console.log(`Copied ${colorHex} to clipboard`);
+                // Could show a small notification here
+            }).catch(err => {
+                console.error('Failed to copy color: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

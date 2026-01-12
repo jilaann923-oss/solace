@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration | Solace - Æstetisk hjemmetræningsudstyr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* === INSPIRATION PAGE CUSTOM STYLES === */
+        .inspiration-hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, 
+                rgba(245, 241, 235, 0.95) 0%, 
+                rgba(232, 226, 217, 0.90) 50%,
+                rgba(212, 201, 184, 0.85) 100%);
+            background-size: cover;
+            background-position: center 30%;
+            text-align: center;
+            margin-top: 80px;
+            color: var(--color-text-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .inspiration-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, 
+                rgba(255,255,255,0.1) 0%,
+                rgba(255,255,255,0.9) 100%);
+        }
+        
+        .inspiration-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .inspiration-hero h1 {
+            font-size: 4rem;
+            font-weight: 250;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        
+        .inspiration-hero p {
+            font-size: 1.4rem;
+            color: var(--color-text-medium);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* === ROUTINES SECTION - ENHANCED === */
+        .routines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .routine-card {
+            background: linear-gradient(145deg, #ffffff, #f8f5f0);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .routine-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+        }
+        
+        .routine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(58, 44, 26, 0.15);
+        }
+        
+        .routine-header {
+            background: var(--color-beige-light);
+            padding: 25px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .routine-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+        }
+        
+        .routine-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: var(--color-accent);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .routine-content {
+            padding: 25px;
+        }
+        
+        .routine-content ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+        
+        .routine-content li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 32px;
+            color: var(--color-text-medium);
+            line-height: 1.6;
+            border-bottom: 1px dashed var(--color-border);
+        }
+        
+        .routine-content li:last-child {
+            border-bottom: none;
+        }
+        
+        .routine-content li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .routine-products {
+            background: var(--color-beige-light);
+            padding: 18px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+            font-size: 0.95rem;
+            color: var(--color-text-medium);
+        }
+        
+        .routine-products strong {
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+        
+        /* === COMMUNITY SECTION - ENHANCED === */
+        .community-section {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            color: var(--color-white);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .community-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 20s infinite linear;
+        }
+        
+        .community-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .community-content h2 {
+            color: var(--color-white);
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .community-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+        
+        .social-tags {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .social-tag {
+            background: var(--color-white);
+            color: var(--color-accent);
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .social-tag:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            color: var(--color-accent-dark);
+        }
+        
+        .social-tag i {
+            font-size: 1.4rem;
+        }
+        
+        /* === TIPS SECTION - ENHANCED === */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .tip-card {
+            background: var(--color-white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--color-accent-light), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        
+        .tip-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(58, 44, 26, 0.12);
+            border-color: var(--color-accent-light);
+        }
+        
+        .tip-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-beige-light), var(--color-white));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 2px solid var(--color-border);
+            transition: all 0.5s ease;
+        }
+        
+        .tip-card:hover .tip-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        .tip-icon i {
+            font-size: 2.2rem;
+            color: var(--color-accent);
+            transition: all 0.5s ease;
+        }
+        
+        .tip-card:hover .tip-icon i {
+            color: var(--color-white);
+        }
+        
+        .tip-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+        }
+        
+        .tip-card p {
+            color: var(--color-text-medium);
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 992px) {
+            .inspiration-hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .inspiration-hero {
+                padding: 140px 0 80px;
+                margin-top: 70px;
+            }
+            
+            .inspiration-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .inspiration-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .routines-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-tags {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-tag {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">SOLA<span>CE</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Hjem</a></li>
+                    <li><a href="produkter.html">Shop</a></li>
+                    <li><a href="design.html">Design</a></li>
+                    <li><a href="inspiration.html" class="active">Inspiration</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html">Hjem</a></li>
+                <li><a href="produkter.html">Shop</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="inspiration.html" class="active">Inspiration</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INSPIRATION HERO - ENHANCED -->
+    <section class="inspiration-hero">
+        <div class="container inspiration-hero-content">
+            <h1>Inspiration til træning derhjemme</h1>
+            <p>Find inspiration til at skabe dit perfekte træningsrum. Her deler vi tips, rutiner og idéer til at integrere træning i din hverdag.</p>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION - ENHANCED -->
+    <section class="inspiration-tips">
+        <div class="container">
+            <h2>Tips til at integrere træning i dit hjem</h2>
+            <p class="section-subtitle">Sådan skaber du en smuk og funktionel træningsplads</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <h3>Multifunktionelle møbler</h3>
+                    <p>En træningsbænk kan også være en siddebænk. En yogamåtte kan rulles ud som et tæppe ved filmhygge.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Match dine farver</h3>
+                    <p>Vælg produkter i farver der passer til din eksisterende indretning. Vores naturlige palette gør det nemt.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Smart opbevaring</h3>
+                    <p>Brug kurve, hylder eller skjulte opbevaringsløsninger til at holde mindre udstyr elegant organiseret.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Udnyt naturligt lys</h3>
+                    <p>Placer din træningsplads hvor der er masser af dagslys. Det øger energiniveauet og humøret.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROUTINES SECTION - ENHANCED -->
+    <section class="routines-section">
+        <div class="container">
+            <h2>Træningsrutiner til hjemmet</h2>
+            <p class="section-subtitle">Simple øvelser du kan lave med Solace-udstyr</p>
+            
+            <div class="routines-grid">
+                <div class="routine-card">
+                    <div class="routine-header">
+                        <h3>15-minutters morgenrutine</h3>
+                        <span class="routine-time"><i class="far fa-clock"></i> 15 minutter</span>
+                    </div>
+                    <div class="routine-content">
+                        <ul>
+                            <li>5 min opvarmning med dynamisk stræk</li>
+                            <li>5 min styrke med håndvægte (arm- og skulderøvelser)</li>
+                            <li>5 min mobilitet og køling ned på yogamåtten</li>
+                        </ul>
+                        <div class="routine-products">
+                            <strong>Brug disse produkter:</strong> Yogamåtte, Håndvægte (2kg eller 4kg)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="routine-card">
+                    <div class="routine-header">
+                        <h3>Fuld krops styrketræning</h3>
+                        <span class="routine-time"><i class="far fa-clock"></i> 30-45 minutter</span>
+                    </div>
+                    <div class="routine-content">
+                        <ul>
+                            <li>Kettlebell swings for ben og bagdel</li>
+                            <li>Push-ups med elastikmodstand for bryst</li>
+                            <li>Rows med elastikker for ryg</li>
+                            <li>Bicep curls med håndvægte for arme</li>
+                        </ul>
+                        <div class="routine-products">
+                            <strong>Brug disse produkter:</strong> Kettlebells, Træningselastikker, Håndvægte
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="routine-card">
+                    <div class="routine-header">
+                        <h3>Avanceret yoga-flow</h3>
+                        <span class="routine-time"><i class="far fa-clock"></i> 45-60 minutter</span>
+                    </div>
+                    <div class="routine-content">
+                        <ul>
+                            <li>20 min vinyasa flow for kredsløb og varme</li>
+                            <li>15 min balancing øvelser for kerne og fokus</li>
+                            <li>10 min dyb relaxation og meditation</li>
+                        </ul>
+                        <div class="routine-products">
+                            <strong>Brug disse produkter:</strong> Yogamåtte, Bracelet Weights (valgfrit)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY - ENHANCED -->
+    <section class="community-section">
+        <div class="container">
+            <div class="community-content">
+                <h2>Bliv en del af Solace-fællesskabet</h2>
+                <p>Del dit Solace-rum med os og inspirer andre. Tag et billede af hvordan du integrerer Solace i dit hjem og del det med hashtag <strong>#MySolaceSpace</strong> for en chance for at blive fremhævet her på siden.</p>
+                <div class="social-tags">
+                    <a href="#" class="social-tag"><i class="fab fa-instagram"></i> @solace.dk</a>
+                    <a href="#" class="social-tag"><i class="fab fa-facebook"></i> Solace Community</a>
+                    <a href="#" class="social-tag"><i class="fab fa-pinterest"></i> Solace Inspiration</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">SOLACE</div>
+                    <p>Æstetisk hjemmetræningsudstyr. Designet til at passe ind i dit hjem.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Produkter</h4>
+                    <ul>
+                        <li><a href="produkter.html#kettlebells">Kettlebells</a></li>
+                        <li><a href="produkter.html#hand-weights">Håndvægte</a></li>
+                        <li><a href="produkter.html#yoga-mat">Yogamåtte</a></li>
+                        <li><a href="produkter.html#training-bench">Træningsbænk</a></li>
+                        <li><a href="produkter.html#bracelet-weights">Bracelet Weights</a></li>
+                        <li><a href="produkter.html#resistance-bands">Træningselastikker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="design.html">Design</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="#">Levering & returnering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Designervej 42, 8000 Aarhus</p>
+                    <p><i class="fas fa-envelope"></i> info@solace.dk</p>
+                    <p><i class="fas fa-phone"></i> +45 12 34 56 78</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Solace. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Din indkøbskurv</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">0 kr</span>
+        </div>
+        <div class="cart-shipping">
+            <p><i class="fas fa-check-circle"></i> Gratis fragt</p>
+            <p><i class="fas fa-undo-alt"></i> 30 dages returret</p>
+        </div>
+        <button class="btn btn-full" id="checkoutBtn">Gå til betaling</button>
+        <button class="btn btn-secondary btn-full" id="continueShoppingBtn">Fortsæt shopping</button>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // ====== SIMPLIFIED INSPIRATION PAGE ======
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Inspiration page loaded - tips and routines only');
+            
+            // Initialize standard functionality
+            initSizeSelection();
+            initAddToCart();
+            initCart();
+            initMobileMenu();
+            updateCartCount();
+            
+            // ====== SCROLL TO TOP FUNCTIONALITY ======
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            if (scrollToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 500) {
+                        scrollToTopBtn.classList.add('visible');
+                    } else {
+                        scrollToTopBtn.classList.remove('visible');
+                    }
+                });
+                
+                scrollToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // ====== ANIMATE ELEMENTS ON SCROLL ======
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.tip-card, .routine-card');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state for animated elements
+            document.querySelectorAll('.tip-card, .routine-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            // Listen for scroll events
+            window.addEventListener('scroll', animateOnScroll);
+            // Initial check
+            animateOnScroll();
+            
+            console.log('Inspiration page (tips & routines) initialized');
+        });
+    </script>
+</body>
+</html>

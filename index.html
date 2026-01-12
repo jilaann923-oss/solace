@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solace | Æstetisk hjemmetræningsudstyr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">SOLA<span>CE</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Hjem</a></li>
+                    <li><a href="produkter.html">Shop</a></li>
+                    <li><a href="design.html">Design</a></li>
+                    <li><a href="inspiration.html">Inspiration</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html" class="active">Hjem</a></li>
+                <li><a href="produkter.html">Shop</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Træning der hører til i dit hjem</h1>
+            <p>Håndlavet hjemmetræningsudstyr designet til at være en smuk del af din indretning, ikke skjules væk. For dem der vælger kvalitet over kvantitet.</p>
+            <div class="hero-buttons">
+                <a href="produkter.html" class="btn">Udforsk håndværket</a>
+                <a href="#guarantee" class="btn btn-secondary">Se vores garantier</a>
+            </div>
+            <div class="hero-trust">
+                <span><i class="fas fa-check-circle"></i> 30 dages returret</span>
+                <span><i class="fas fa-check-circle"></i> Gratis fragt altid</span>
+                <span><i class="fas fa-check-circle"></i> Dansk håndværk</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULÆRE PRODUKTER -->
+    <section id="produkter" class="section-products">
+        <div class="container">
+            <h2>Vores populære produkter</h2>
+            <p class="section-subtitle">De mest elskede produkter til æstetisk hjemmetræning</p>
+            
+            <div class="product-grid">
+                <!-- Kettlebells -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="images/products/kettlebell-sten-look.jpg" alt="Solace Kettlebells" loading="lazy">
+                        <span class="product-badge">Populært</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-subtitle">Kettlebells</div>
+                        <h3>Perfekt balance mellem funktion og design</h3>
+                        <p class="product-description">Kettlebell i naturligt stenlook med ergonomisk træhåndtag. Perfekt til swings, squats og core-træning.</p>
+                        <span class="product-full-description" style="display: none;">Denne kettlebell kombinerer funktionel træning med et roligt og moderne design. Den runde form i et naturligt stenlook giver et solidt og stabilt udtryk, mens det buede håndtag i træ er formet til at ligge behageligt i hånden. Designet gør kettlebellen nem at bruge til øvelser som swings, squats og core-træning. Kettlebellen er ideel til hjemmetræning og passer naturligt ind i indretningen, hvor den både kan bruges aktivt og stå fremme som et æstetisk træningsredskab.</span>
+                        <div class="product-sizes">
+                            <span class="size" data-price="499" data-variant="8 kg">8 kg</span>
+                            <span class="size" data-price="599" data-variant="10 kg">10 kg</span>
+                            <span class="size" data-price="699" data-variant="12 kg">12 kg</span>
+                        </div>
+                        <div class="product-price">499 kr</div>
+                        <!-- For kettlebells -->
+<button class="btn btn-small add-to-cart" 
+        data-base-name="Kettlebells"
+        data-image="images/products/kettlebell-sten-look.jpg">
+    Vælg vægt
+</button>
+                        <a href="#" class="product-link read-more">Læs mere</a>
+                    </div>
+                </div>
+                
+                <!-- Håndvægte -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="images/products/hand-weights-sten.jpg" alt="Solace Håndvægte" loading="lazy">
+                        <span class="product-badge">Populært</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-subtitle">Håndvægte</div>
+                        <h3>Æstetiske håndvægte i sten-inspireret design</h3>
+                        <p class="product-description">Stilren håndvægt i stenlook med naturligt træhåndtag. Ideel til let styrketræning og genoptræning.</p>
+                        <span class="product-full-description" style="display: none;">Dette produkt er en stilren håndvægt med et minimalistisk design. Vægten har to runde ender i et råt sten- eller betonlook og et naturligt træhåndtag i midten, som giver et behageligt og ergonomisk greb. Håndvægten er velegnet til let styrketræning, genoptræning eller hjemmetræning og passer godt ind i moderne hjem på grund af sit rolige og æstetiske udtryk.</span>
+                        <div class="product-sizes">
+                            <span class="size" data-price="349" data-variant="2 kg">2 kg</span>
+                            <span class="size" data-price="449" data-variant="4 kg">4 kg</span>
+                        </div>
+                        <div class="product-price">349 kr</div>
+                        <!-- For håndvægte -->
+<button class="btn btn-small add-to-cart" 
+        data-base-name="Håndvægte"
+        data-image="images/products/hand-weights-sten.jpg">
+    Vælg vægt
+</button>
+                        <a href="#" class="product-link read-more">Læs mere</a>
+                    </div>
+                </div>
+                
+                <!-- Yogamåtte -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="images/products/yoga-mat-premium.jpg" alt="Solace Yogamåtte" loading="lazy">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-subtitle">Yogamåtte</div>
+                        <h3>Stabil og komfortabel måtte til yoga og pilates</h3>
+                        <p class="product-description">Skridsikker yogamåtte i naturlige toner. Perfekt til yoga, pilates og afslappende træning.</p>
+                        <span class="product-full-description" style="display: none;">Denne yogamåtte er designet til ro, balance og komfort under træning. Måtten har en blød og skridsikker overflade, som giver et stabilt underlag til yoga, pilates og strækøvelser. Det rolige farvevalg og det enkle design skaber en afslappende stemning, der understøtter fokus og velvære. Yogamåtten er nem at rulle sammen og opbevare, hvilket gør den ideel til både hjemmetræning og træning på farten. Den er velegnet til brugere, der ønsker en kombination af funktionalitet, komfort og et æstetisk udtryk i deres træningsudstyr.</span>
+                        <div class="product-sizes">
+                            <span class="size" data-price="699" data-variant="Standard (5mm)">Standard (5mm)</span>
+                            <span class="size" data-price="899" data-variant="Ekstra tyk (8mm)">Ekstra tyk (8mm)</span>
+                        </div>
+                        <div class="product-price">699 kr</div>
+                        <!-- For yogamåtte -->
+<button class="btn btn-small add-to-cart" 
+        data-base-name="Yogamåtte"
+        data-image="images/products/yoga-mat-premium.jpg">
+    Vælg tykkelse
+</button>
+                        <a href="#" class="product-link read-more">Læs mere</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="produkter.html" class="btn">Se alle produkter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIQUE SELLING POINTS -->
+    <section class="section-features">
+        <div class="container">
+            <h2>Hvorfor vælge Solace?</h2>
+            <p class="section-subtitle">Fire essentielle kvaliteter der adskiller os</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Æstetisk design</h3>
+                    <p>Passer ind i enhver indretning. Ingen grund til at gemme det væk.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Håndlavet kvalitet</h3>
+                    <p>Hvert produkt er skabt med omhu og opmærksomhed på detaljer.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Bæredygtigt valg</h3>
+                    <p>Vi vælger materialer med omtanke for miljøet og holdbarhed.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Gratis fragt altid</h3>
+                    <p>Alle ordrer sendes gratis. Ingen minimumsbeløb.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section-testimonials">
+        <div class="container">
+            <h2>Hvad kunderne siger</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"De smukkeste træningsprodukter jeg har ejet. De står fremme i min stue som en del af indretningen."</p>
+                    <div class="testimonial-author">
+                        <strong>Anna, København</strong>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Endelig udstyr der ikke skal gemmes væk. Kvaliteten er i top og designet er simpelthen smukt."</p>
+                    <div class="testimonial-author">
+                        <strong>Mikkel, Aarhus</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section id="guarantee" class="section-guarantee">
+        <div class="container">
+            <h2>Køb med tillid</h2>
+            <div class="guarantee-grid">
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Gratis fragt</h3>
+                    <p>Alle ordrer sendes gratis med GLS.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <h3>30 dages returret</h3>
+                    <p>Fuld returret i 30 dage.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Kvalitetsgaranti</h3>
+                    <p>Livstids garanti på alle produkter.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Personlig rådgivning</h3>
+                    <p>Vi hjælper dig med at vælge det rigtige.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section-newsletter">
+        <div class="container">
+            <h2>Bliv en del af Solace</h2>
+            <p>Få tips til hjemmetræning og 10% rabat på din første ordre.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Indtast din e-mail" required>
+                <button type="submit" class="btn">Tilmeld</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">SOLACE</div>
+                    <p>Æstetisk hjemmetræningsudstyr. Designet til at passe ind i dit hjem.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Produkter</h4>
+                    <ul>
+                        <li><a href="produkter.html#kettlebells">Kettlebells</a></li>
+                        <li><a href="produkter.html#hand-weights">Håndvægte</a></li>
+                        <li><a href="produkter.html#yoga-mat">Yogamåtte</a></li>
+                        <li><a href="produkter.html#training-bench">Træningsbænk</a></li>
+                        <li><a href="produkter.html#bracelet-weights">Bracelet Weights</a></li>
+                        <li><a href="produkter.html#resistance-bands">Træningselastikker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="design.html">Design</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="#">Levering & returnering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Designervej 42, 8000 Aarhus</p>
+                    <p><i class="fas fa-envelope"></i> info@solace.dk</p>
+                    <p><i class="fas fa-phone"></i> +45 12 34 56 78</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Solace. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT MODAL -->
+    <div class="product-modal-overlay" id="productModalOverlay"></div>
+    <div class="product-modal" id="productModal">
+        <div class="product-modal-content">
+            <button class="product-modal-close" id="productModalClose">&times;</button>
+            <div class="product-modal-image-container">
+                <img id="productModalImage" src="" alt="">
+            </div>
+            <div class="product-modal-info">
+                <div id="productModalSubtitle" class="product-subtitle"></div>
+                <h3 id="productModalTitle"></h3>
+                <p id="productModalDescription"></p>
+                <div class="product-modal-sizes" id="productModalSizes"></div>
+                <div class="product-modal-price" id="productModalPrice"></div>
+                <button class="btn btn-full add-to-cart" id="productModalAddToCart">Tilføj til kurv</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Din indkøbskurv</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">0 kr</span>
+        </div>
+        <div class="cart-shipping">
+            <p><i class="fas fa-check-circle"></i> Gratis fragt</p>
+            <p><i class="fas fa-undo-alt"></i> 30 dages returret</p>
+        </div>
+        <button class="btn btn-full" id="checkoutBtn">Gå til betaling</button>
+        <button class="btn btn-secondary btn-full" id="continueShoppingBtn">Fortsæt shopping</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    // ====== PRODUCT MODAL FUNCTIONALITY ======
+    document.addEventListener('DOMContentLoaded', function() {
+        const productModalOverlay = document.getElementById('productModalOverlay');
+        const productModal = document.getElementById('productModal');
+        const productModalClose = document.getElementById('productModalClose');
+
+        // Open modal when clicking on "Læs mere"
+        document.querySelectorAll('.product-link.read-more').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                e.preventDefault();
+                let productCard = this.closest('.product-card');
+                
+                // Get data from the product card
+                let imageSrc = productCard.querySelector('.product-img-container img').src;
+                let subtitle = productCard.querySelector('.product-subtitle').textContent;
+                let title = productCard.querySelector('h3').textContent;
+                let fullDescription = productCard.querySelector('.product-full-description').textContent;
+                let sizesHTML = productCard.querySelector('.product-sizes').innerHTML;
+                let price = productCard.querySelector('.product-price').textContent;
+                let addToCartBtn = productCard.querySelector('.add-to-cart');
+                let baseName = addToCartBtn.getAttribute('data-base-name');
+                let image = addToCartBtn.getAttribute('data-image');
+
+                // Populate the modal
+                document.getElementById('productModalImage').src = imageSrc;
+                document.getElementById('productModalSubtitle').textContent = subtitle;
+                document.getElementById('productModalTitle').textContent = title;
+                document.getElementById('productModalDescription').textContent = fullDescription;
+                document.getElementById('productModalSizes').innerHTML = sizesHTML;
+                document.getElementById('productModalPrice').textContent = price;
+
+                // Update modal add to cart button
+                const modalAddToCartBtn = document.getElementById('productModalAddToCart');
+                modalAddToCartBtn.setAttribute('data-base-name', baseName);
+                modalAddToCartBtn.setAttribute('data-image', image);
+                modalAddToCartBtn.setAttribute('data-name', baseName + ' (Standard)');
+                modalAddToCartBtn.setAttribute('data-price', price.replace(' kr', ''));
+
+                // Show the modal
+                productModalOverlay.classList.add('active');
+                productModal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+        });
+
+        // Close modal
+        productModalClose.addEventListener('click', function() {
+            productModalOverlay.classList.remove('active');
+            productModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        });
+
+        productModalOverlay.addEventListener('click', function() {
+            productModalOverlay.classList.remove('active');
+            productModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && productModal.classList.contains('active')) {
+                productModalOverlay.classList.remove('active');
+                productModal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            }
+        });
+
+        // Initialize size selection for modal sizes
+        document.getElementById('productModalSizes').addEventListener('click', function(e) {
+            if (e.target.classList.contains('size')) {
+                // Remove selected class from all sizes in modal
+                this.querySelectorAll('.size').forEach(s => s.classList.remove('selected'));
+                
+                // Add selected class to clicked size
+                e.target.classList.add('selected');
+                
+                // Get new price and variant
+                const newPrice = e.target.getAttribute('data-price');
+                const variant = e.target.getAttribute('data-variant') || e.target.textContent.trim();
+                
+                // Update price display
+                const priceElement = document.getElementById('productModalPrice');
+                if (priceElement && newPrice) {
+                    priceElement.textContent = newPrice + ' kr';
+                }
+                
+                // Update modal add to cart button
+                const button = document.getElementById('productModalAddToCart');
+                if (button) {
+                    const baseName = button.getAttribute('data-base-name') || 'Produkt';
+                    button.setAttribute('data-name', baseName + ' (' + variant + ')');
+                    button.setAttribute('data-price', newPrice);
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>

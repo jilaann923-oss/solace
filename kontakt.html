@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Solace - Æstetisk hjemmetræningsudstyr</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">SOLA<span>CE</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="index.html">Hjem</a></li>
+                    <li><a href="produkter.html">Shop</a></li>
+                    <li><a href="design.html">Design</a></li>
+                    <li><a href="inspiration.html">Inspiration</a></li>
+                    <li><a href="kontakt.html" class="active">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="index.html">Hjem</a></li>
+                <li><a href="produkter.html">Shop</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="kontakt.html" class="active">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+        <div class="container contact-hero-content">
+            <h1>Kontakt os</h1>
+            <p>Har du spørgsmål eller har brug for personlig rådgivning? Vi er her for at hjælpe dig med at finde det perfekte Solace-udstyr til dit hjem.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT GRID -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send os en besked</h2>
+                    <p>Udfyld formularen, så vender vi tilbage til dig inden for 24 timer på hverdage.</p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Fulde navn *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefonnummer</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Emne *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Vælg emne</option>
+                                <option value="product">Produktspørgsmål</option>
+                                <option value="order">Ordre & levering</option>
+                                <option value="return">Returnering</option>
+                                <option value="advice">Personlig rådgivning</option>
+                                <option value="other">Andet</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Besked *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Skriv din besked her..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-full">Send besked</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info-container">
+                    <h2>Kontaktinformation</h2>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Adresse</h3>
+                            <p>Designervej 42<br>8000 Aarhus C<br>Danmark</p>
+                            <a href="#" class="contact-link">Vis på kort</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>E-mail</h3>
+                            <p>Generelle henvendelser:<br><strong>info@solace.dk</strong></p>
+                            <p>Support & returnering:<br><strong>support@solace.dk</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Telefon</h3>
+                            <p>Telefonsupport:<br><strong>+45 12 34 56 78</strong></p>
+                            <p>Åbningstider:<br>Man-fre: 9-17<br>Lør: 10-14</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="contact-info-content">
+                            <h3>Chat support</h3>
+                            <p>Live chat på hjemmesiden:<br><strong>Man-fre: 9-16</strong></p>
+                            <p>Vi svarer normalt inden for få minutter</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Ofte stillede spørgsmål</h2>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Hvordan returnerer jeg et produkt?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Du har 30 dages returret på alle produkter. Kontakt os på support@solace.dk for at få en returlabel. Returneringen er gratis, og vi refunderer beløbet når vi modtager varen.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Hvor lang leveringstid er der?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Normal leveringstid er 2-3 hverdage i Danmark. Alle ordrer sendes med GLS. Du modtager en trackingsmail så snart din ordre er afsendt.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Kan jeg besøge jeres showroom?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ja, vores showroom på Designervej 42 i Aarhus er åben efter aftale. Kontakt os for at booke en tid, så vi kan give dig den fulde opmærksomhed.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Har I butikker andre steder i Danmark?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Vi sælger kun online og fra vores showroom i Aarhus. Dette sikrer at vi kan holde priserne konkurrencedygtige og give den bedste kundeservice.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Hvad dækker livstidsgarantien?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Vores livstidsgaranti dækker alle fabrikationsfejl og materialefejl. Den gælder ikke for slid eller skader forårsaget af forkert brug. Kontakt os ved problemer.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Kan jeg få personlig rådgivning?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ja, vi tilbyder gratis personlig rådgivning via telefon, videochat eller i vores showroom. Vi hjælper dig med at vælge det rigtige udstyr til dine behov og dit hjem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Find vej til os</h2>
+            <div class="map-container">
+                <!-- Simuleret kort -->
+                <div class="map-placeholder">
+                    <div class="map-marker">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <p>Designervej 42, 8000 Aarhus</p>
+                    <div class="map-directions">
+                        <a href="#" class="btn btn-small"><i class="fas fa-directions"></i> Få vejvisning</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visit-info">
+                <h3>Besøg vores showroom</h3>
+                <div class="visit-details">
+                    <div class="visit-detail">
+                        <i class="far fa-clock"></i>
+                        <div>
+                            <h4>Åbningstider</h4>
+                            <p>Efter aftale<br>Kontakt os for at booke en tid</p>
+                        </div>
+                    </div>
+                    <div class="visit-detail">
+                        <i class="fas fa-parking"></i>
+                        <div>
+                            <h4>Parkering</h4>
+                            <p>Gratis parkering på gaden<br>Eller i P-huset 100 meter væk</p>
+                        </div>
+                    </div>
+                    <div class="visit-detail">
+                        <i class="fas fa-train"></i>
+                        <div>
+                            <h4>Offentlig transport</h4>
+                            <p>10 min gang fra Aarhus H<br>Bus 2A stopper lige udenfor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section-newsletter">
+        <div class="container">
+            <h2>Få nyheder og inspiration</h2>
+            <p>Tilmeld dig vores nyhedsbrev og modtag tips til hjemmetræning, nye produkter og eksklusive tilbud.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Indtast din e-mail" required>
+                <button type="submit" class="btn">Tilmeld</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">SOLACE</div>
+                    <p>Æstetisk hjemmetræningsudstyr. Designet til at passe ind i dit hjem.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Produkter</h4>
+                    <ul>
+                        <li><a href="produkter.html#kettlebells">Kettlebells</a></li>
+                        <li><a href="produkter.html#hand-weights">Håndvægte</a></li>
+                        <li><a href="produkter.html#yoga-mat">Yogamåtte</a></li>
+                        <li><a href="produkter.html#training-bench">Træningsbænk</a></li>
+                        <li><a href="produkter.html#bracelet-weights">Bracelet Weights</a></li>
+                        <li><a href="produkter.html#resistance-bands">Træningselastikker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="design.html">Design</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="#">Levering & returnering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Designervej 42, 8000 Aarhus</p>
+                    <p><i class="fas fa-envelope"></i> info@solace.dk</p>
+                    <p><i class="fas fa-phone"></i> +45 12 34 56 78</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Solace. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Din indkøbskurv</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">0 kr</span>
+        </div>
+        <div class="cart-shipping">
+            <p><i class="fas fa-check-circle"></i> Gratis fragt</p>
+            <p><i class="fas fa-undo-alt"></i> 30 dages returret</p>
+        </div>
+        <button class="btn btn-full" id="checkoutBtn">Gå til betaling</button>
+        <button class="btn btn-secondary btn-full" id="continueShoppingBtn">Fortsæt shopping</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
